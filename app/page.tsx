@@ -18,8 +18,11 @@ export default function Home() {
           <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-4">
             MusicQuiz
           </h1>
+          <p className="text-xl font-semibold text-white mb-2">
+            Rap Français
+          </p>
           <p className="text-gray-400 text-lg">
-            Testez vos connaissances musicales !
+            Testez vos connaissances en rap FR !
           </p>
         </div>
 
@@ -51,7 +54,7 @@ export default function Home() {
         {/* Start Button */}
         <Link href="/game" onClick={handleStartGame}>
           <button className="w-full py-4 px-8 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold text-lg rounded-full hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-purple-500/30">
-            Jouer au Blind Test
+            Jouer au Blind Test Rap FR
           </button>
         </Link>
 

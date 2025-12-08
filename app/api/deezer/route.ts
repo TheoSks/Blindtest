@@ -13,10 +13,20 @@ interface DeezerResponse {
   data: DeezerTrack[];
 }
 
-const GENRES = ['pop', 'rock', 'hip hop', 'electronic', 'r&b', 'jazz', 'latin', 'indie'];
+// Artistes de Rap Français populaires
+const RAP_FR_ARTISTS = [
+  'Booba', 'PNL', 'Nekfeu', 'Orelsan', 'Damso', 'Jul', 'Ninho', 'SCH',
+  'Freeze Corleone', 'Laylow', 'Gazo', 'Tiakola', 'Niska', 'Kaaris',
+  'Lacrim', 'Maes', 'Aya Nakamura', 'Dadju', 'Gims', 'Soprano',
+  'Rohff', 'La Fouine', 'Gradur', 'MHD', 'Lomepal', 'Vald',
+  'Bigflo & Oli', 'IAM', 'NTM', 'MC Solaar', 'Kery James', 'Youssoupha',
+  'Dosseh', 'Kalash Criminel', 'Sofiane', 'Soolking', 'Heuss L\'enfoiré',
+  'Ziak', 'Werenoi', 'SDM', 'Guy2Bezbar', 'Hamza', 'Dinos',
+  'Alpha Wann', 'Josman', 'PLK', 'RK', 'Koba LaD', 'Zola'
+];
 
-function getRandomGenre(): string {
-  return GENRES[Math.floor(Math.random() * GENRES.length)];
+function getRandomArtist(): string {
+  return RAP_FR_ARTISTS[Math.floor(Math.random() * RAP_FR_ARTISTS.length)];
 }
 
 function shuffleArray<T>(array: T[]): T[] {
@@ -30,11 +40,12 @@ function shuffleArray<T>(array: T[]): T[] {
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
-  const genre = searchParams.get('genre') || getRandomGenre();
+  const artist = searchParams.get('artist') || getRandomArtist();
 
   try {
+    // Recherche par artiste pour avoir des résultats plus pertinents
     const response = await fetch(
-      `https://api.deezer.com/search?q=${encodeURIComponent(genre)}&limit=50`,
+      `https://api.deezer.com/search?q=artist:"${encodeURIComponent(artist)}"&limit=50`,
       { next: { revalidate: 0 } }
     );
 
